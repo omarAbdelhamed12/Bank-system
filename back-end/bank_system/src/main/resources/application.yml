@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: omar_abdelhamed
+
+  messages:
+    basename: i18n/messages
+
+
+  datasource:
+    url: jdbc:postgresql://ep-small-firefly-ad66ui6d-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require
+    username: neondb_owner
+    password: npg_noETu3mbH6jJ
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+
+server:
+  port: 7070
+
+token:
+  secret: jfiejfekcuiejfrfsfjehfyfyuee54685456eichg@#$%vfnhkdfjuir
+  time: 24h

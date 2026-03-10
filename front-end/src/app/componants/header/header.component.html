@@ -1,0 +1,35 @@
+<!-- Navbar & Hero Start -->
+<div class="container-fluid position-relative p-0">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-0 py-3 w-100">
+    <a routerLink="/home" class="navbar-brand p-0">
+      <h1 class="text-primary m-0"> Bank System</h1>
+      <!-- <img src="img/logo.png" alt="Logo"> -->
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+      <span class="fa fa-bars"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <input *ngIf="isUserLogin()" class="form-control" type="search" placeholder="Search" aria-label="Search" #key (input)="search(key.value)">
+      <div class="navbar-nav ms-auto py-0 pe-4">
+        <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/home">Home</a></div>
+
+        <div class="navbar-nav ms-auto py-0 pe-4">
+          <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/contact-info">Contact</a></div>
+
+
+        <div class="nav-item nav-link active"> </div>
+        <div *ngIf="!isUserLogin()" class="nav-item nav-link active"><a routerLink="/login">login</a></div>
+
+
+      </div>
+    </div>
+    </div>
+
+    <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a (click)="logout()" routerLink>logout</a></div>
+  </nav>
+
+  <div class="container-fluid py-5 bg-dark hero-header mb-5">
+  </div>
+</div>
+<!-- Navbar & Hero End -->
