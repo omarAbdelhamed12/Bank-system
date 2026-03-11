@@ -1,35 +1,53 @@
-<!-- Navbar & Hero Start -->
-<div class="container-fluid position-relative p-0">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-0 py-3 w-100">
-    <a routerLink="/home" class="navbar-brand p-0">
-      <h1 class="text-primary m-0"> Bank System</h1>
-      <!-- <img src="img/logo.png" alt="Logo"> -->
+<div class="full-width-wrapper">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-gray px-4 py-3 shadow-sm">
+    <a routerLink="/home" class="navbar-brand d-flex align-items-center">
+      <h2 class="m-0 text-white">Bank System</h2>
     </a>
+
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-      <span class="fa fa-bars"></span>
+      <span class="fa fa-bars text-white"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="navbarCollapse">
-      <input *ngIf="isUserLogin()" class="form-control" type="search" placeholder="Search" aria-label="Search" #key (input)="search(key.value)">
-      <div class="navbar-nav ms-auto py-0 pe-4">
-        <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/home">Home</a></div>
-
-        <div class="navbar-nav ms-auto py-0 pe-4">
-          <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a routerLink="/contact-info">Contact</a></div>
-
-
-        <div class="nav-item nav-link active"> </div>
-        <div *ngIf="!isUserLogin()" class="nav-item nav-link active"><a routerLink="/login">login</a></div>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarCollapse">
+      <ul class="navbar-nav align-items-center">
+        <!-- Bank Account Info Inline -->
+        <li class="nav-item me-3" *ngIf="isUserLogin() && bankAccount">
+          <div class="bank-info d-flex align-items-center text-white px-3 py-2 rounded shadow-sm">
+            <span class="me-3"><strong>{{ bankAccount.userName }}</strong></span>
+             </div>
+        </li>
 
 
-      </div>
+        <li class="nav-item me-3" *ngIf="isUserLogin() && bankAccount">
+          <div class="bank-info d-flex align-items-center text-white px-3 py-2 rounded shadow-sm">
+            <span class="me-3">Acc: {{ bankAccount.accountNumber }}</span>
+           </div>
+        </li>
+
+        <li class="nav-item me-3" *ngIf="isUserLogin() && bankAccount">
+          <div class="bank-info d-flex align-items-center text-white px-3 py-2 rounded shadow-sm">
+            <span class="me-3">Balance: {{ bankAccount.balance | currency:'EGP':'symbol':'1.0-0' }}</span>
+          </div>
+        </li>
+        <li class="nav-item me-3" *ngIf="isUserLogin()">
+          <a routerLink="/home" class="nav-link text-white">Home</a>
+        </li>
+        <li class="nav-item me-3" *ngIf="isUserLogin()">
+          <a routerLink="/contact-info" class="nav-link text-white">Contact</a>
+        </li>
+
+
+
+        <!-- Logout/Login -->
+        <li class="nav-item" *ngIf="isUserLogin()">
+          <a (click)="logout()" class="nav-link text-white btn-logout" style="cursor:pointer;">Logout</a>
+        </li>
+        <li class="nav-item" *ngIf="!isUserLogin()">
+          <a routerLink="/login" class="nav-link text-white btn-login">Login</a>
+        </li>
+
+      </ul>
     </div>
-    </div>
-
-    <div *ngIf="isUserLogin()" class="nav-item nav-link active"><a (click)="logout()" routerLink>logout</a></div>
   </nav>
-
-  <div class="container-fluid py-5 bg-dark hero-header mb-5">
-  </div>
 </div>
-<!-- Navbar & Hero End -->

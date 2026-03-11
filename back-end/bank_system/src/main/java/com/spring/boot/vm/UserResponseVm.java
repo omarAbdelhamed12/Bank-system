@@ -17,4 +17,6 @@ public class UserResponseVm {
     private String userName;
     private String token;
     private List<String> Roles;
+    private String accountNumber;
+    private Float balance;
 }

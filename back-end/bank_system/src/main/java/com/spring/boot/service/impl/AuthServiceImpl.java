@@ -4,7 +4,10 @@ import com.spring.boot.Enum.RoleCode;
 import com.spring.boot.config.TokenHandler;
 import com.spring.boot.dto.UserDto;
 import com.spring.boot.exception.CustomSystemException;
+import com.spring.boot.model.BankAccount;
+import com.spring.boot.model.User;
 import com.spring.boot.modelMapper.UserMapper;
+import com.spring.boot.repo.UserRepo;
 import com.spring.boot.service.AuthService;
 import com.spring.boot.service.RoleService;
 import com.spring.boot.service.UserService;
@@ -16,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 @Service
@@ -29,6 +33,9 @@ public class AuthServiceImpl implements AuthService {
     private TokenHandler tokenHandler;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private UserRepo userRepo;
+
     @Override
     public UserResponseVm login(UserRequestVm userRequestVm) {
        UserDto userDto = userService.getUserByName(userRequestVm.getUserName());
@@ -45,16 +52,40 @@ public class AuthServiceImpl implements AuthService {
     }
 
 
-
     @Override
     public UserResponseVm register(UserDto userDto) {
         userDto.setRoles(List.of(roleService.getRoleByName(RoleCode.USER.toString())));
-       UserDto createUser   = userService.createUser(userDto);
-        UserResponseVm userResponseVm = UserMapper.USER_MAPPER.toUserResponseVm(userDto);
-        userResponseVm.setToken(tokenHandler.createToken(createUser));
-        userResponseVm.setRoles(getUserRole(userDto));
-        return userResponseVm;
+        User user = UserMapper.USER_MAPPER.toUser(userDto);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        BankAccount bankAccount = new BankAccount();
+        bankAccount.setBalance(1000f);
+        bankAccount.setAccountNumber(generateRandomAccountNumber());
+        bankAccount.setUser(user);
+        user.setBankAccount(bankAccount);
+
+        User createdUser = userRepo.save(user);
+        UserDto userDtoCreated = UserMapper.USER_MAPPER.toUserDto(createdUser);
+        UserResponseVm responseVm = UserMapper.USER_MAPPER.toUserResponseVm(userDtoCreated);
+
+        responseVm.setToken(tokenHandler.createToken(userDtoCreated));
+        UserDto userDtoCreate = UserMapper.USER_MAPPER.toUserDto(createdUser);
+        responseVm.setRoles(getUserRole(userDtoCreate));
+        responseVm.setAccountNumber(createdUser.getBankAccount().getAccountNumber());
+        responseVm.setBalance(createdUser.getBankAccount().getBalance());
+
+        return responseVm;
     }
+
+    private String generateRandomAccountNumber() {
+        Random random = new Random();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 10; i++) {
+            sb.append(random.nextInt(10));
+        }
+        return sb.toString();
+    }
+
 
     private static List<String> getUserRole(UserDto userDto) {
         return userDto.getRoles().stream().map(roleDto -> roleDto.getCode()).collect(Collectors.toList());

@@ -1,4 +1,5 @@
 package com.spring.boot.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -12,12 +13,13 @@ import lombok.Setter;
 public class BankAccount extends BaseEntity{
 
     @Column(unique = true , nullable = false)
-    private int accountNumber ;
+    private String accountNumber ;
     @Column(nullable = false)
     private Float balance ;
 
     @OneToOne
     @JoinColumn(name = "user_id")
-    private User user ;
+    @JsonIgnore
+    private User user;
 
 }

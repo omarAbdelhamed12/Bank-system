@@ -1,37 +1,48 @@
-/* Make wrapper full width with no margin or padding */
-.full-width-wrapper {
-  width: 100%;
-  margin: 0;
-  padding: 0;
+/* Navbar color */
+.navbar.bg-gray {
+  background-color: #6c757d !important; /* رمادي راقي */
 }
 
-/* Navbar full width */
-.navbar {
-  width: 100%;
-  margin: 0;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-/* Remove search input margins */
-.search-input {
-  margin: 0;
-}
-
-/* Hero Section full width */
-.hero-section {
-  width: 100%;
-  padding: 100px 0; /* ارتفاع الهيرو */
-  background-color: #343a40; /* dark background */
-  margin: 0;
+/* Bank info box */
+.bank-info {
+  background-color: #495057; /* داكن عن الشريط */
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.95rem;
   display: flex;
+  gap: 15px;
   align-items: center;
-  justify-content: center;
 }
 
-/* Hero content */
-.hero-content {
-  width: 100%;
-  max-width: 1200px; /* optional */
-  padding: 0 20px;
+/* Bank info hover effect */
+.bank-info:hover {
+  background-color: #343a40;
+  transition: background-color 0.3s;
+}
+
+/* Logout button hover */
+.btn-logout:hover {
+  color: #ffc107; /* أصفر عند hover */
+  transition: color 0.3s;
+}
+
+/* Login button hover */
+.btn-login:hover {
+  color: #ffc107;
+  transition: color 0.3s;
+}
+
+/* Navbar link spacing */
+.navbar-nav .nav-item {
+  margin: 0 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bank-info {
+    flex-direction: column;
+    font-size: 0.85rem;
+    gap: 5px;
+    padding: 5px 8px;
+  }
 }

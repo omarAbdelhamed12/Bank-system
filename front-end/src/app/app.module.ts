@@ -15,6 +15,7 @@ import {LoginSignupGuard} from '../service/activetor/login-signup.guard';
 import {FormsModule} from '@angular/forms';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { HomeComponent } from './componants/home/home.component';
+import { BankAccountComponent } from './componants/bank-account/bank-account.component';
 
 
 // http://localhost:4200/
@@ -43,7 +44,8 @@ export const routes: Routes = [
     FooterComponent,
     LoginComponent,
     SignupComponent,
-    HomeComponent
+    HomeComponent,
+    BankAccountComponent
 
   ],
   imports: [
