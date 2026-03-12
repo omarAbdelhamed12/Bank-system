@@ -1,1 +1,36 @@
-<p>home works!</p>
+<div class="transfer-container">
+  <h2>Transfer Funds</h2>
+  <form (submit)="transferFunds(); $event.preventDefault()">
+    <div>
+      <label>Recipient Account Number:</label>
+      <input type="text" [(ngModel)]="recipientAccountNumber" name="recipientAccount" required>
+    </div>
+    <div>
+      <label>Amount:</label>
+      <input type="number" [(ngModel)]="amount" name="amount" required>
+    </div>
+    <button type="submit">Transfer</button>
+  </form>
+
+  <p *ngIf="message">{{ message }}</p>
+
+  <h3>All Transfers</h3>
+  <table>
+    <thead>
+    <tr>
+      <th>Sender</th>
+      <th>Recipient</th>
+      <th>Amount</th>
+      <th>Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let t of transfers">
+      <td>{{ t.senderAccountNumber }}</td>
+      <td>{{ t.recipientAccountNumber }}</td>
+      <td>{{ t.amount }}</td>
+      <td>{{ t.transferDate | date:'short' }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

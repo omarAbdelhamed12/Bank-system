@@ -1,9 +1,8 @@
 // src/app/components/header/header.component.ts
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../../service/security/user.service';
-import {BankAccount, BankAccountService} from '../../../service/bank-account.service';
-
+import { BankAccount, BankAccountService } from '../../../service/bank-account.service';
 
 @Component({
   selector: 'app-header',
@@ -24,20 +23,15 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.isUserLogin()) {
-      this.loadBankAccount();
+      // 🔹 اشترك في الـ Subject ليتم التحديث تلقائياً
+      this.bankAccountService.bankAccount$.subscribe({
+        next: account => this.bankAccount = account,
+        error: err => this.errorMessage = err.error?.message || 'Error loading account'
+      });
+
+      // 🔹 أول مرة نجلب البيانات
+      this.bankAccountService.getBankAccount().subscribe();
     }
-  }
-
-  loadBankAccount(): void {
-    this.bankAccountService.getBankAccount().subscribe({
-      next: (data) => this.bankAccount = data,
-      error: (err) => this.errorMessage = err.error?.message || 'Error loading account'
-    });
-  }
-
-  // tslint:disable-next-line:typedef
-  search(key: string) {
-    const idCategoryExist = this.activatedRoute.firstChild.snapshot.paramMap.has('id');
   }
 
   isUserLogin(): boolean {
